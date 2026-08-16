@@ -1,0 +1,30 @@
+body {
+  background: #f7f7f5;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) auto auto auto;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.stat-value {
+  min-width: 3rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.figure-card {
+  border-radius: 0.5rem;
+}
+
+.figure-notes {
+  white-space: pre-line;
+}
+
+@media (max-width: 480px) {
+  .stat-row {
+    grid-template-columns: 1fr auto auto auto;
+  }
+}

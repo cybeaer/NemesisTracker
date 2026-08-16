@@ -1,0 +1,29 @@
+{
+  "id": "sylas-kett",
+  "name": "Sylas Kett",
+  "faction": "Renegaten",
+  "role": "Nemesis",
+  "hp": 14,
+  "activations": 2,
+  "apg": 4,
+  "notes": "Taktischer Fernkaempfer mit defensiver Begleitung.",
+  "companions": [
+    {
+      "id": "schilddrohne-01",
+      "name": "Schilddrohne 01",
+      "role": "Begleiter",
+      "hp": 5,
+      "activations": 1,
+      "apg": 1
+    },
+    {
+      "id": "marker-servitor",
+      "name": "Marker Servitor",
+      "role": "Begleiter",
+      "hp": 4,
+      "activations": 1,
+      "apg": 2,
+      "notes": "Kann Missionsziele markieren."
+    }
+  ]
+}

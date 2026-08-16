@@ -1,0 +1,32 @@
+{
+  "id": "vargrak-schwarzklinge",
+  "name": "Vargrak Schwarzklinge",
+  "faction": "Chaos",
+  "role": "Nemesis",
+  "hp": 18,
+  "activations": 2,
+  "apg": 3,
+  "notes": [
+    "Aggressiver Nahkaempfer.",
+    "Priorisiert verwundete Ziele."
+  ],
+  "companions": [
+    {
+      "id": "krallenbrut-alpha",
+      "name": "Krallenbrut Alpha",
+      "role": "Begleiter",
+      "hp": 8,
+      "activations": 1,
+      "apg": 2,
+      "notes": "Bleibt innerhalb von 6 Zoll zu Vargrak."
+    },
+    {
+      "id": "kettenknecht",
+      "name": "Kettenknecht",
+      "role": "Begleiter",
+      "hp": 6,
+      "activations": 1,
+      "apg": 1
+    }
+  ]
+}
