@@ -6,6 +6,56 @@
   "hp": 18,
   "activations": 2,
   "apg": 3,
+  "profile": {
+    "Bew": "6 Zoll",
+    "Kon": "2",
+    "Basis": "32 mm",
+    "Disz": "7+"
+  },
+  "protection": {
+    "defense": "3",
+    "save": "4+",
+    "invulnerable": "5+",
+    "armor": "Daemonenplatte",
+    "rules": [
+      "Ignoriert den ersten verlorenen LP pro Runde.",
+      "Kann nicht mehr als 3 LP durch eine einzelne kritische Verwundung verlieren."
+    ]
+  },
+  "abilities": [
+    {
+      "name": "Blutspur",
+      "text": "Wenn Vargrak ein verwundetes Ziel attackiert, darf ein Angriffswuerfel neu geworfen werden."
+    },
+    {
+      "name": "Nemesis Aura",
+      "text": "Begleiter innerhalb von 3 Zoll erhalten +1 APG, solange Vargrak mindestens 1 LP hat."
+    }
+  ],
+  "weapons": [
+    {
+      "name": "Schwarzklinge",
+      "type": "Nah",
+      "attacks": "5",
+      "hit": "3+",
+      "damage": "4/6",
+      "rules": [
+        "Brutal",
+        "Rending"
+      ]
+    },
+    {
+      "name": "Warpbolter",
+      "type": "Fern",
+      "attacks": "4",
+      "hit": "4+",
+      "damage": "3/4",
+      "rules": [
+        "Reichweite 6 Zoll",
+        "Piercing 1"
+      ]
+    }
+  ],
   "notes": [
     "Aggressiver Nahkaempfer.",
     "Priorisiert verwundete Ziele."
@@ -18,6 +68,37 @@
       "hp": 8,
       "activations": 1,
       "apg": 2,
+      "profile": {
+        "Bew": "7 Zoll",
+        "Kon": "1",
+        "Basis": "28 mm",
+        "Disz": "8+"
+      },
+      "protection": {
+        "defense": "3",
+        "save": "5+",
+        "rules": [
+          "Zaeh"
+        ]
+      },
+      "abilities": [
+        {
+          "name": "Sprungangriff",
+          "text": "Nach einer Bewegung darf die Krallenbrut einmalig +1 Angriff mit Klauen erhalten."
+        }
+      ],
+      "weapons": [
+        {
+          "name": "Mutierte Klauen",
+          "type": "Nah",
+          "attacks": "4",
+          "hit": "4+",
+          "damage": "3/5",
+          "rules": [
+            "Balanced"
+          ]
+        }
+      ],
       "notes": "Bleibt innerhalb von 6 Zoll zu Vargrak."
     },
     {
@@ -26,7 +107,36 @@
       "role": "Begleiter",
       "hp": 6,
       "activations": 1,
-      "apg": 1
+      "apg": 1,
+      "profile": {
+        "Bew": "5 Zoll",
+        "Kon": "1",
+        "Basis": "25 mm",
+        "Disz": "8+"
+      },
+      "protection": {
+        "defense": "3",
+        "save": "5+",
+        "armor": "Schrottpanzer"
+      },
+      "abilities": [
+        {
+          "name": "Opferknecht",
+          "text": "Einmal pro Spiel darf eine Verwundung auf den Kettenknecht umgelegt werden."
+        }
+      ],
+      "weapons": [
+        {
+          "name": "Kettenhaken",
+          "type": "Nah",
+          "attacks": "3",
+          "hit": "4+",
+          "damage": "2/4",
+          "rules": [
+            "Ceaseless"
+          ]
+        }
+      ]
     }
   ]
 }

@@ -8,7 +8,7 @@ const state = {
 
 const fields = [
   { key: "hp", label: "LP" },
-  { key: "activations", label: "Aktivierungen" },
+  { key: "activations", label: "Akt" },
   { key: "apg", label: "APG" },
 ];
 
@@ -68,12 +68,14 @@ function renderSelect() {
 
 function renderHeader(nemesis) {
   $("#nemesisHeader").innerHTML = `
-    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
-      <div>
-        <h2 class="h4 mb-1">${escapeHtml(nemesis.name)}</h2>
-        <div class="text-body-secondary">${escapeHtml([nemesis.faction, nemesis.role].filter(Boolean).join(" - "))}</div>
+    <div class="campaign-header p-3">
+      <div class="d-flex justify-content-between align-items-start gap-2">
+        <div>
+          <p class="campaign-title">${escapeHtml(nemesis.name)}</p>
+          <div class="campaign-subtitle">${escapeHtml([nemesis.faction, nemesis.role].filter(Boolean).join(" - "))}</div>
+        </div>
+        <button class="btn btn-outline-light btn-sm" data-reset="${escapeHtml(nemesis.id)}">Reset</button>
       </div>
-      <button class="btn btn-outline-secondary btn-sm" data-reset="${escapeHtml(nemesis.id)}">Reset</button>
     </div>
   `;
 }
@@ -88,23 +90,95 @@ function renderCompanions(companions) {
 
 function renderFigureCard(figure, type) {
   return `
-    <article class="card figure-card mb-3">
-      <div class="card-body">
-        <div class="d-flex flex-wrap justify-content-between gap-2 mb-3">
-          <div>
-            <h3 class="h5 mb-1">${escapeHtml(figure.name)}</h3>
-            <div class="text-body-secondary">${escapeHtml([figure.faction, figure.role].filter(Boolean).join(" - "))}</div>
-          </div>
-          <span class="badge text-bg-light align-self-start">${escapeHtml(type === "nemesis" ? "Nemesis" : "Begleiter")}</span>
+    <article class="kt-card mb-3">
+      <header class="kt-top">
+        <div class="kt-title-wrap">
+          <h3 class="kt-title">${escapeHtml(figure.name)}</h3>
         </div>
-
-        <div class="vstack gap-2 mb-3">
-          ${fields.map((field) => renderStatRow(figure, field)).join("")}
+        <div class="kt-stats">
+          ${renderTopStat(figure, "apg", "APG", true)}
+          ${renderTopStat(figure, "activations", "AKT", true)}
+          ${renderStaticTopStat("B", getProfileValue(figure, "Bew"))}
+          ${renderStaticTopStat("RW", figure.protection?.save)}
+          ${renderTopStat(figure, "hp", "LP", true)}
         </div>
+      </header>
 
+      <div class="kt-body">
+        ${renderWeaponsTable(figure.weapons)}
+        ${renderAbilities(figure.abilities)}
+        ${renderProtectionAction(figure.protection)}
         ${renderNotes(figure)}
       </div>
+
+      ${renderFooter(figure, type)}
     </article>
+  `;
+}
+
+function renderTopStat(figure, key, label) {
+  const value = getValue(figure, key);
+
+  return `
+    <div class="kt-stat">
+      <span>${label}</span>
+      <strong>${value}</strong>
+      <div class="kt-stepper">
+        <button type="button" data-id="${escapeHtml(figure.id)}" data-field="${key}" data-delta="-1">-</button>
+        <button type="button" data-id="${escapeHtml(figure.id)}" data-field="${key}" data-delta="1">+</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderStaticTopStat(label, value) {
+  return `
+    <div class="kt-stat kt-stat-static">
+      <span>${label}</span>
+      <strong>${escapeHtml(value || "-")}</strong>
+    </div>
+  `;
+}
+
+function renderWeaponsTable(weapons) {
+  if (!Array.isArray(weapons) || weapons.length === 0) {
+    return "";
+  }
+
+  return `
+    <section class="kt-table-wrap">
+      <table class="kt-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>A</th>
+            <th>TW</th>
+            <th>SW</th>
+            <th>WR</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${weapons.map(renderWeaponRow).join("")}
+        </tbody>
+      </table>
+    </section>
+  `;
+}
+
+function renderWeaponRow(weapon) {
+  const rules = Array.isArray(weapon.rules) && weapon.rules.length ? weapon.rules.join(", ") : "-";
+
+  return `
+    <tr>
+      <td>
+        <span class="weapon-kind">${escapeHtml(weapon.type || "-")}</span>
+        ${escapeHtml(weapon.name)}
+      </td>
+      <td>${escapeHtml(weapon.attacks || "-")}</td>
+      <td>${escapeHtml(weapon.hit || "-")}</td>
+      <td>${escapeHtml(weapon.damage || "-")}</td>
+      <td>${escapeHtml(rules)}</td>
+    </tr>
   `;
 }
 
@@ -114,10 +188,128 @@ function renderStatRow(figure, field) {
   return `
     <div class="stat-row">
       <strong>${field.label}</strong>
-      <button class="btn btn-outline-secondary btn-sm" data-id="${escapeHtml(figure.id)}" data-field="${field.key}" data-delta="-1">-</button>
+      <button class="btn btn-counter btn-sm" data-id="${escapeHtml(figure.id)}" data-field="${field.key}" data-delta="-1">-</button>
       <span class="stat-value">${value}</span>
-      <button class="btn btn-outline-secondary btn-sm" data-id="${escapeHtml(figure.id)}" data-field="${field.key}" data-delta="1">+</button>
+      <button class="btn btn-counter btn-sm" data-id="${escapeHtml(figure.id)}" data-field="${field.key}" data-delta="1">+</button>
     </div>
+  `;
+}
+
+function renderProfile(profile) {
+  if (!profile) {
+    return "";
+  }
+
+  return `
+    <section class="card-section mb-2">
+      <h4 class="section-title">Profil</h4>
+      <div class="section-content profile-grid">
+        ${Object.entries(profile)
+          .map(([label, value]) => `
+            <div class="profile-stat">
+              <span class="profile-label">${escapeHtml(label)}</span>
+              <span class="profile-value">${escapeHtml(value)}</span>
+            </div>
+          `)
+          .join("")}
+      </div>
+    </section>
+  `;
+}
+
+function renderProtection(protection) {
+  if (!protection) {
+    return "";
+  }
+
+  const rules = Array.isArray(protection.rules) ? protection.rules : [];
+
+  return `
+    <section class="card-section mb-2">
+      <h4 class="section-title">Schutz</h4>
+      <div class="section-content">
+        <div class="profile-grid mb-2">
+          ${renderProtectionStat("Def", protection.defense)}
+          ${renderProtectionStat("Rettung", protection.save)}
+          ${renderProtectionStat("ReW", protection.invulnerable)}
+          ${renderProtectionStat("Ruestung", protection.armor)}
+        </div>
+        ${rules.length ? `<ul class="protection-list">${rules.map((rule) => `<li>${escapeHtml(rule)}</li>`).join("")}</ul>` : ""}
+      </div>
+    </section>
+  `;
+}
+
+function renderProtectionStat(label, value) {
+  if (!value) {
+    return "";
+  }
+
+  return `
+    <div class="profile-stat">
+      <span class="profile-label">${escapeHtml(label)}</span>
+      <span class="profile-value">${escapeHtml(value)}</span>
+    </div>
+  `;
+}
+
+function renderAbilities(abilities) {
+  if (!Array.isArray(abilities) || abilities.length === 0) {
+    return "";
+  }
+
+  return `
+    ${abilities.map((ability) => `
+      <section class="kt-rule">
+        <header>
+          <span>${escapeHtml(ability.name)}</span>
+          ${ability.cost ? `<strong>${escapeHtml(ability.cost)}</strong>` : ""}
+        </header>
+        <div class="kt-rule-body">
+          <p>${escapeHtml(ability.text)}</p>
+        </div>
+      </section>
+    `).join("")}
+  `;
+}
+
+function renderProtectionAction(protection) {
+  if (!protection) {
+    return "";
+  }
+
+  const parts = [
+    protection.armor ? `Ruestung: ${protection.armor}` : "",
+    protection.defense ? `Def: ${protection.defense}` : "",
+    protection.invulnerable ? `ReW: ${protection.invulnerable}` : "",
+    ...(Array.isArray(protection.rules) ? protection.rules : []),
+  ].filter(Boolean);
+
+  if (parts.length === 0) {
+    return "";
+  }
+
+  return `
+    <section class="kt-rule kt-rule-muted">
+      <header>
+        <span>Schutz</span>
+      </header>
+      <div class="kt-rule-body">
+        <ul>
+          ${parts.map((part) => `<li>${escapeHtml(part)}</li>`).join("")}
+        </ul>
+      </div>
+    </section>
+  `;
+}
+
+function renderFooter(figure, type) {
+  const tags = [figure.faction, figure.role, type === "nemesis" ? "Nemesis" : "Begleiter"].filter(Boolean);
+
+  return `
+    <footer class="kt-footer">
+      <span>${tags.map(escapeHtml).join(", ")}</span>
+    </footer>
   `;
 }
 
@@ -128,7 +320,20 @@ function renderNotes(figure) {
     return "";
   }
 
-  return `<p class="figure-notes text-body-secondary mb-0">${escapeHtml(notes)}</p>`;
+  return `
+    <section class="kt-rule kt-rule-muted">
+      <header>
+        <span>Notizen</span>
+      </header>
+      <div class="kt-rule-body">
+        <p class="figure-notes">${escapeHtml(notes)}</p>
+      </div>
+    </section>
+  `;
+}
+
+function getProfileValue(figure, key) {
+  return figure.profile?.[key] || figure.profile?.[key.toLowerCase()];
 }
 
 function handleStatClick(event) {

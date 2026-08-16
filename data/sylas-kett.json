@@ -6,6 +6,54 @@
   "hp": 14,
   "activations": 2,
   "apg": 4,
+  "profile": {
+    "Bew": "6 Zoll",
+    "Kon": "3",
+    "Basis": "32 mm",
+    "Disz": "6+"
+  },
+  "protection": {
+    "defense": "3",
+    "save": "4+",
+    "armor": "Tarnmantel",
+    "rules": [
+      "In Deckung darf Sylas einen normalen Save behalten.",
+      "Beim ersten Fernkampfangriff gegen Sylas gilt er als verdeckt."
+    ]
+  },
+  "abilities": [
+    {
+      "name": "Kaltes Kommando",
+      "text": "Ein Begleiter in Sichtlinie darf nach seiner Aktivierung eine freie Dash-Aktion ausfuehren."
+    },
+    {
+      "name": "Zielmarke",
+      "text": "Wenn Sylas ein Ziel verwundet, erhalten Begleiter bis zum Rundenende +1 auf Treffer gegen dieses Ziel."
+    }
+  ],
+  "weapons": [
+    {
+      "name": "Praezisionskarabiner",
+      "type": "Fern",
+      "attacks": "4",
+      "hit": "3+",
+      "damage": "3/5",
+      "rules": [
+        "Silent",
+        "Lethal 5+"
+      ]
+    },
+    {
+      "name": "Monomesser",
+      "type": "Nah",
+      "attacks": "3",
+      "hit": "4+",
+      "damage": "2/4",
+      "rules": [
+        "Rending"
+      ]
+    }
+  ],
   "notes": "Taktischer Fernkaempfer mit defensiver Begleitung.",
   "companions": [
     {
@@ -14,7 +62,39 @@
       "role": "Begleiter",
       "hp": 5,
       "activations": 1,
-      "apg": 1
+      "apg": 1,
+      "profile": {
+        "Bew": "6 Zoll",
+        "Kon": "1",
+        "Basis": "28 mm",
+        "Disz": "9+"
+      },
+      "protection": {
+        "defense": "3",
+        "save": "4+",
+        "invulnerable": "5+",
+        "rules": [
+          "Schutzfeld"
+        ]
+      },
+      "abilities": [
+        {
+          "name": "Interposition",
+          "text": "Solange sie innerhalb von 2 Zoll zu Sylas ist, darf die Drohne eine Fernkampfverwundung abfangen."
+        }
+      ],
+      "weapons": [
+        {
+          "name": "Impulsstachel",
+          "type": "Nah",
+          "attacks": "2",
+          "hit": "5+",
+          "damage": "1/3",
+          "rules": [
+            "Stun"
+          ]
+        }
+      ]
     },
     {
       "id": "marker-servitor",
@@ -23,6 +103,35 @@
       "hp": 4,
       "activations": 1,
       "apg": 2,
+      "profile": {
+        "Bew": "4 Zoll",
+        "Kon": "1",
+        "Basis": "25 mm",
+        "Disz": "9+"
+      },
+      "protection": {
+        "defense": "3",
+        "save": "6+",
+        "armor": "Leicht"
+      },
+      "abilities": [
+        {
+          "name": "Auspex-Ping",
+          "text": "Ein sichtbares Ziel verliert bis zum Ende der Runde den Bonus fuer leichte Deckung."
+        }
+      ],
+      "weapons": [
+        {
+          "name": "Servitor-Laser",
+          "type": "Fern",
+          "attacks": "3",
+          "hit": "5+",
+          "damage": "2/3",
+          "rules": [
+            "Reichweite 6 Zoll"
+          ]
+        }
+      ],
       "notes": "Kann Missionsziele markieren."
     }
   ]

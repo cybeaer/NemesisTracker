@@ -13,64 +13,64 @@
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <main class="container py-4">
-      <header class="mb-4">
-        <h1 class="h3 mb-1">Nemesis Tracker</h1>
-        <p class="text-body-secondary mb-0">Warhammer Nemesis-Figuren aus JSON-Dateien.</p>
+    <main class="app-shell py-3">
+      <header class="mb-3 px-3">
+        <p class="app-kicker mb-1">Kill Team Nemesis</p>
+        <h1 class="h4 mb-0">Datacards</h1>
       </header>
 
       <div id="error" class="alert alert-danger d-none" role="alert"></div>
 
-      <div class="row g-3">
-        <aside class="col-12 col-lg-3">
+      <section class="px-3 mb-3">
+        <div class="control-strip">
           <label for="nemesisSelect" class="form-label">Nemesis</label>
           <select id="nemesisSelect" class="form-select"></select>
-        </aside>
+        </div>
+      </section>
 
-        <section class="col-12 col-lg-9">
-          <div id="nemesisHeader" class="mb-3"></div>
+      <section class="px-3">
+        <div id="nemesisHeader" class="mb-3"></div>
 
-          <ul class="nav nav-tabs" id="figureTabs" role="tablist">
-            <li class="nav-item" role="presentation">
-              <button
-                class="nav-link active"
-                id="nemesis-tab"
-                data-bs-toggle="tab"
-                data-bs-target="#nemesis-pane"
-                type="button"
-                role="tab"
-                aria-controls="nemesis-pane"
-                aria-selected="true"
-              >
-                Nemesis
-              </button>
-            </li>
-            <li class="nav-item" role="presentation">
-              <button
-                class="nav-link"
-                id="companions-tab"
-                data-bs-toggle="tab"
-                data-bs-target="#companions-pane"
-                type="button"
-                role="tab"
-                aria-controls="companions-pane"
-                aria-selected="false"
-              >
-                Begleiter
-              </button>
-            </li>
-          </ul>
+        <ul class="nav nav-pills nav-fill app-tabs" id="figureTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link active"
+              id="nemesis-tab"
+              data-bs-toggle="tab"
+              data-bs-target="#nemesis-pane"
+              type="button"
+              role="tab"
+              aria-controls="nemesis-pane"
+              aria-selected="true"
+            >
+              Nemesis
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              id="companions-tab"
+              data-bs-toggle="tab"
+              data-bs-target="#companions-pane"
+              type="button"
+              role="tab"
+              aria-controls="companions-pane"
+              aria-selected="false"
+            >
+              Begleiter
+            </button>
+          </li>
+        </ul>
 
-          <div class="tab-content pt-3">
-            <div class="tab-pane fade show active" id="nemesis-pane" role="tabpanel" aria-labelledby="nemesis-tab" tabindex="0">
-              <div id="nemesisContent"></div>
-            </div>
-            <div class="tab-pane fade" id="companions-pane" role="tabpanel" aria-labelledby="companions-tab" tabindex="0">
-              <div id="companionsContent"></div>
-            </div>
+        <div class="tab-content pt-3">
+          <div class="tab-pane fade show active" id="nemesis-pane" role="tabpanel" aria-labelledby="nemesis-tab" tabindex="0">
+            <div id="nemesisContent"></div>
           </div>
-        </section>
-      </div>
+          <div class="tab-pane fade" id="companions-pane" role="tabpanel" aria-labelledby="companions-tab" tabindex="0">
+            <div id="companionsContent"></div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <script

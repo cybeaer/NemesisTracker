@@ -12,6 +12,8 @@ Neue Nemesis:
 
 Die Werte `hp`, `activations` und `apg` sind die Startwerte. Aenderungen per `+` und `-` gelten nur in der aktuellen Browser-Sitzung und sind nach Reload weg.
 
+Optionale Felder wie `profile`, `protection`, `abilities` und `weapons` werden angezeigt, wenn sie vorhanden sind. Fehlende Felder werden einfach ausgelassen.
+
 Minimalbeispiel:
 
 ```json
@@ -23,6 +25,39 @@ Minimalbeispiel:
   "hp": 12,
   "activations": 2,
   "apg": 3,
+  "profile": {
+    "Bew": "6 Zoll",
+    "Kon": "2",
+    "Basis": "32 mm",
+    "Disz": "7+"
+  },
+  "protection": {
+    "defense": "3",
+    "save": "4+",
+    "invulnerable": "5+",
+    "armor": "Schwere Ruestung",
+    "rules": [
+      "Kurze Schutzregel"
+    ]
+  },
+  "abilities": [
+    {
+      "name": "Faehigkeit",
+      "text": "Kurzer Regeltext."
+    }
+  ],
+  "weapons": [
+    {
+      "name": "Waffe",
+      "type": "Nah",
+      "attacks": "4",
+      "hit": "3+",
+      "damage": "3/5",
+      "rules": [
+        "Balanced"
+      ]
+    }
+  ],
   "notes": "Kurzer Hinweis.",
   "companions": [
     {
